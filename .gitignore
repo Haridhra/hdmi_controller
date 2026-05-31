@@ -1,74 +1,7 @@
-# Vivado project files
-pluton_9k_vivado/
-*.xpr
-*.ppr
-*.cache/
-*.data/
-*.hw/
-*.ip_user_files/
-*.runs/
-*.sdk/
-*.sim/
-*.tmp/
-*.Xil/
-
-# Log and journal files
-*.log
+# Vivado temporary files
+.Xil/
 *.jou
-*.debug
-*.str
-*.rst
-*.pb
-*.os
-*.js
+*.log
 
-# Generated IP and block design files
-*/*/bd/*/hdl/
-*/*/bd/*/ip/*/
-*/*/bd/*/hw_handoff/
-*/*/bd/*/ipshared/
-*/*/bd/*/sim/
-*/*/bd/*/synth/
-*/*/bd/*/ui/
-*/*/bd/*/*.xdc
-*/*/bd/*/ip/*/*.xdc
-*/*/bd/*/ip/*/*.vhd
-*/*/bd/*/ip/*/*.xml
-*.bxml
-*.vho
-*.dcp
-*.hwdef
-*.vds
-*.veo
-*.wdf
-*.vdi
-*.dmp
-*.rpx
-*_stub.v
-*_stub.vhdl
-*_funcsim.v
-*_funcsim.vhdl
-
-# Synthesis and implementation outputs
-*/*.runs/synth*/*.xml
-*/*.runs/synth*/*.txt
-*/*.runs/synth*/*.sh
-*/*.runs/synth*/*.tcl
-*/*.runs/synth*/*.bat
-*/*.runs/synth*/*.xdc
-!*.runs/synth*/*utilization*.rpt
-*.runs/impl*/*.xml
-*.runs/impl*/*.html
-*.runs/impl*/*.txt
-*.runs/impl*/*.sh
-*.runs/impl*/*.tcl
-*.runs/impl*/*.bat
-!*.runs/impl*/*utilization*.rpt
-
-# Other generated files
-*.zip
-*.c
-*.h
-#*.html # include html files for overage report
-.metadata/
-.jobs/
+# Generated project
+vivado/
