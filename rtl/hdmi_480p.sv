@@ -142,88 +142,149 @@ display_timings_480p #(
     .o_cord_y(y_coordinate)        // vertical screen position
 );
 
-// /*
-//  * Generate the video stream, which in this case is just a random stream of data from 3 LFSRs
-//  */
-// localparam COLOR_WIDTH = 8;
-// wire [COLOR_WIDTH-1:0] red, green, blue;
+reg [COORD_WIDTH - 1:0] r_x_coordinate_d1r, r_x_coordinate_d2r, r_y_coordinate_d1r, r_y_coordinate_d2r;
+reg r_data_enable_d1r, r_data_enable_d2r;
+reg r_hsync_d1r, r_hsync_d2r, r_vsync_d1r, r_vsync_d2r;
 
-// lfsr #(
-//     .WIDTH(10),
-//     .SEED(10'h3f7)
-// ) red_stream (
-//     .clk_i(clk_parallel),
-//     .rst_i(reset_parallel_domain),
-//     .next_i(1'b1),
-//     .output_o(red)
-// );
-// lfsr #(
-//     .WIDTH(10),
-//     .SEED(10'h010)
-// ) green_stream (
-//     .clk_i(clk_parallel),
-//     .rst_i(reset_parallel_domain),
-//     .next_i(1'b1),
-//     .output_o(green)
-// );
-// lfsr #(
-//     .WIDTH(10),
-//     .SEED(10'h1ae)
-// ) blue_stream (
-//     .clk_i(clk_parallel),
-//     .rst_i(reset_parallel_domain),
-//     .next_i(1'b1),
-//     .output_o(blue)
-// );
+always @(posedge clk_parallel) begin
+    if (reset_parallel_domain) begin
+        r_x_coordinate_d1r <= 0;
+        r_x_coordinate_d2r <= 0;
+        r_y_coordinate_d1r <= 0;
+        r_y_coordinate_d2r <= 0;
+        r_data_enable_d1r <= 0;
+        r_data_enable_d2r <= 0;
+        r_hsync_d1r <= 0;
+        r_hsync_d2r <= 0;
+        r_vsync_d1r <= 0;
+        r_vsync_d2r <= 0;
+    end
+    else begin
+        r_x_coordinate_d1r <= x_coordinate;
+        r_x_coordinate_d2r <= r_x_coordinate_d1r;
+        r_y_coordinate_d1r <= y_coordinate;
+        r_y_coordinate_d2r <= r_y_coordinate_d1r;
+        r_data_enable_d1r <= data_enable;
+        r_data_enable_d2r <= r_data_enable_d1r;
+        r_hsync_d1r <= hsync;
+        r_hsync_d2r <= r_hsync_d1r;
+        r_vsync_d1r <= vsync;
+        r_vsync_d2r <= r_vsync_d1r;
+    end
+end
+
+reg [7:0] text_buf [0:29][0:79];
+
+integer row, col;
+
+initial begin
+    // Clear screen
+    for (row = 0; row < 30; row = row + 1)
+        for (col = 0; col < 80; col = col + 1)
+            text_buf[row][col] = " ";
+
+    // Row 0
+    text_buf[0][0]  = "W";
+    text_buf[0][1]  = "a";
+    text_buf[0][2]  = "k";
+    text_buf[0][3]  = "e";
+    text_buf[0][4]  = " ";
+    text_buf[0][5]  = "u";
+    text_buf[0][6]  = "p";
+    text_buf[0][7]  = ",";
+    text_buf[0][8]  = " ";
+    text_buf[0][9]  = "N";
+    text_buf[0][10] = "e";
+    text_buf[0][11] = "o";
+    text_buf[0][12] = ".";
+    text_buf[0][13] = ".";
+    text_buf[0][14] = ".";
+
+    // Row 1
+    text_buf[1][0]  = "T";
+    text_buf[1][1]  = "h";
+    text_buf[1][2]  = "e";
+    text_buf[1][3]  = " ";
+    text_buf[1][4]  = "M";
+    text_buf[1][5]  = "a";
+    text_buf[1][6]  = "t";
+    text_buf[1][7]  = "r";
+    text_buf[1][8]  = "i";
+    text_buf[1][9]  = "x";
+    text_buf[1][10] = " ";
+    text_buf[1][11] = "h";
+    text_buf[1][12] = "a";
+    text_buf[1][13] = "s";
+    text_buf[1][14] = " ";
+    text_buf[1][15] = "y";
+    text_buf[1][16] = "o";
+    text_buf[1][17] = "u";
+    text_buf[1][18] = ".";
+    text_buf[1][19] = ".";
+    text_buf[1][20] = ".";
+
+    // Row 2
+    text_buf[2][0]  = "F";
+    text_buf[2][1]  = "o";
+    text_buf[2][2]  = "l";
+    text_buf[2][3]  = "l";
+    text_buf[2][4]  = "o";
+    text_buf[2][5]  = "w";
+    text_buf[2][6]  = " ";
+    text_buf[2][7]  = "t";
+    text_buf[2][8]  = "h";
+    text_buf[2][9]  = "e";
+    text_buf[2][10] = " ";
+    text_buf[2][11] = "w";
+    text_buf[2][12] = "h";
+    text_buf[2][13] = "i";
+    text_buf[2][14] = "t";
+    text_buf[2][15] = "e";
+    text_buf[2][16] = " ";
+    text_buf[2][17] = "r";
+    text_buf[2][18] = "a";
+    text_buf[2][19] = "b";
+    text_buf[2][20] = "b";
+    text_buf[2][21] = "i";
+    text_buf[2][22] = "t";
+    text_buf[2][23] = ".";
+end
+
+reg [7:0] r_ascii_code;
+
+wire [6:0] char_x = x_coordinate >> 3;
+wire [5:0] char_y = y_coordinate >> 4;
+
+always @(posedge clk_parallel) begin
+    if (reset_parallel_domain)
+        r_ascii_code <= " "; // ASCII code for space character
+    else if (char_x < 80 && char_y < 30)
+        r_ascii_code <= text_buf[char_y][char_x];
+    else
+        r_ascii_code <= " "; // ASCII code for space character
+end
+
+reg [7:0] glyph_bits;
+
+blk_mem_gen_0 font_rom (
+  .clka(clk_parallel),    // input wire clka
+  .ena(1'b1),      // input wire ena
+  .addra({r_ascii_code, r_y_coordinate_d1r[3:0]}),  // input wire [11 : 0] addra
+  .douta(glyph_bits)  // output wire [7 : 0] douta
+);
 
 localparam COLOR_WIDTH = 8;
 reg [COLOR_WIDTH-1:0] red, green, blue;
 
-// always @(posedge clk_parallel) begin
-//     if (data_enable) begin
-//         red <= x_coordinate[7:0];
-//         green <= y_coordinate[7:0];
-//         blue <= (x_coordinate[7:0] - y_coordinate[7:0]);
-//     end else begin
-//         red <= 0;
-//         green <= 0;
-//         blue <= 0;
-//     end
-// end
-
-// always @(posedge clk_parallel) begin
-//     if (data_enable) begin
-//         // H display
-//         if (x_coordinate >= 100 && x_coordinate < 140 && y_coordinate >= 80 && y_coordinate < 400) begin
-//             red <= 8'hFF; green <= 8'hFF; blue <= 8'hFF; // Left Vertical
-//         end else if (x_coordinate >= 500 && x_coordinate < 540 && y_coordinate >= 80 && y_coordinate < 400) begin
-//             red <= 8'hFF; green <= 8'hFF; blue <= 8'hFF; // Right Vertical
-//         end else if (x_coordinate >= 100 && x_coordinate < 540 && y_coordinate >= 220 && y_coordinate < 260) begin
-//             red <= 8'hFF; green <= 8'hFF; blue <= 8'hFF; // Middle Horizontal
-//         end else begin
-//             red <= 0; green <= 0; blue <= 0; // Blue
-//         end
-//     end else begin
-//         // Outside active video
-//         red <= 0;
-//         green <= 0;
-//         blue <= 0;
-//     end
-// end
-
-wire [8*16-1:0] FONT_H = 128'h00424242427E42424242420000000000;
-
 wire font_bitmap_set;
-assign font_bitmap_set = FONT_H[((15 - y_coordinate[3:0]) << 3) + (7 - x_coordinate[2:0])];
-
-// assign led_logic_clk_o = font_bitmap_set;
+assign font_bitmap_set = glyph_bits[7 - r_x_coordinate_d2r[2:0]]; // x_coordinate[2:0] gives the pixel's horizontal position within the character cell, which we use to index into the glyph bits
 
 always @(posedge clk_parallel) begin
-    if (data_enable) begin
-        // H display
-        red <= font_bitmap_set ? 8'hFF : 8'h00;
-        green <= font_bitmap_set ? 8'hFF : 8'h00;
-        blue <= font_bitmap_set ? 8'hFF : 8'h00;
+    if (r_data_enable_d2r) begin
+        // Display the font pixel if the corresponding bit in the glyph bitmap is set, otherwise display black
+        red <= font_bitmap_set ? 8'd00 : 8'h00;
+        green <= font_bitmap_set ? 8'd255 : 8'h00;
+        blue <= font_bitmap_set ? 8'd65 : 8'h00;
     end else begin
         // Outside active video
         red <= 0;
@@ -241,7 +302,7 @@ tmds_encoder_dvi encode_red (
     .i_rst(reset_parallel_domain),
     .i_data_in(red),
     .i_ctrl_in(2'b0), // spec requires red control signals be held low
-    .i_de(data_enable),
+    .i_de(r_data_enable_d2r),
     .o_tmds(symbol_red)
 );
 tmds_encoder_dvi encode_green (
@@ -249,15 +310,15 @@ tmds_encoder_dvi encode_green (
     .i_rst(reset_parallel_domain),
     .i_data_in(green),
     .i_ctrl_in(2'b0), // spec requires green control signals be held low
-    .i_de(data_enable),
+    .i_de(r_data_enable_d2r),
     .o_tmds(symbol_green)
 );
 tmds_encoder_dvi encode_blue (
     .i_pix_clk(clk_parallel),
     .i_rst(reset_parallel_domain),
     .i_data_in(blue),
-    .i_ctrl_in({vsync,hsync}), // spec requires blue control signals be tied to hsync+vsync
-    .i_de(data_enable),
+    .i_ctrl_in({r_vsync_d2r,r_hsync_d2r}), // spec requires blue control signals be tied to hsync+vsync
+    .i_de(r_data_enable_d2r),
     .o_tmds(symbol_blue)
 );
 
