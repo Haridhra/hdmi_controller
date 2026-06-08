@@ -41,6 +41,7 @@ add_files -fileset constrs_1 \
 #
 read_ip [file join $repo_dir ip clk_wiz_0 clk_wiz_0.xci]
 read_ip [file join $repo_dir ip blk_mem_gen_0 blk_mem_gen_0.xci]
+read_ip [file join $repo_dir ip blk_mem_gen_1 blk_mem_gen_1.xci]
 
 upgrade_ip [get_ips]
 generate_target all [get_ips]
