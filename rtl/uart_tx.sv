@@ -5,18 +5,20 @@
 // Engineer: 
 // 
 // Create Date: 03.06.2026 21:52:28
-// Design Name: 
+// Design Name: UART Transmitter with Baud Rate Generator
 // Module Name: uart_tx
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Synchronous serial transmitter implementing standard UART protocol.
+//              Encodes parallel data into serial format with configurable baud rate.
+//              State machine includes IDLE, START, DATA (8 iterations), and STOP states.
+//              Internal baud rate generator creates timing ticks for bit transmission.
+//              Transmits LSB first. Output held high (idle state) except during active
+//              transmission. Provides tx_busy flag for flow control.
+// Dependencies: None (internal design)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Fully configurable DATA_WIDTH, BAUD_RATE, and CLOCK_FREQ_HZ
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module uart_tx #(

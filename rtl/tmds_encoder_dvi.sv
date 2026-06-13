@@ -5,18 +5,21 @@
 // Engineer: 
 // 
 // Create Date: 22.04.2026 11:35:21
-// Design Name: 
+// Design Name: TMDS 8b/10b Encoder (DVI/HDMI Compliant)
 // Module Name: tmds_encoder_dvi
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Encodes 8-bit pixel data into 10-bit TMDS symbols per DVI/HDMI
+//              specification. Implements two-stage encoding:
+//              1. Transition Minimizing Encoding (TME): Selects XOR or XNOR based
+//                 on one-count to minimize bit transitions (reduces EMI)
+//              2. DC Balancing: Tracks cumulative disparity and inverts output
+//                 if imbalance exceeds threshold (±8 bits)
+//              Handles control data insertion during blanking intervals.
+// Dependencies: None (combinational + sequential logic)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Generates 10-bit TMDS symbol for 1-bit serialization downstream
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module tmds_encoder_dvi(

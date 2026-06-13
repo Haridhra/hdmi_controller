@@ -5,18 +5,21 @@
 // Engineer: 
 // 
 // Create Date: 10.06.2026 23:44:59
-// Design Name: 
+// Design Name: Asynchronous Dual-Clock FIFO with Gray-Code CDC
 // Module Name: fifo
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7 (Block RAM)
+// Tool Versions: Vivado 2022.x or later
+// Description: Asynchronous FIFO for safe data transfer between independent
+//              clock domains. Implements gray-code synchronization on read/write
+//              pointers to prevent metastability issues during domain crossing.
+//              Single-port memory with independent read and write ports operating
+//              in separate clock domains. Uses 2-stage synchronizer chains for
+//              gray-coded pointers. Configurable depth (default 8 entries) and
+//              data width. Provides empty/full/valid flags.
+// Dependencies: None (internal design with Block RAM)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Gray-code prevents data corruption during CDC transitions
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module fifo #(

@@ -5,18 +5,20 @@
 // Engineer: 
 // 
 // Create Date: 04.06.2026 00:03:22
-// Design Name: 
+// Design Name: UART Receiver with Metastability Protection
 // Module Name: uart_rx
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Asynchronous serial receiver implementing standard UART protocol
+//              (1 start bit, 8 data bits, 1 stop bit). Uses finite state machine
+//              with four states: IDLE (wait for start), START_VERIFY (validate start bit),
+//              DATA (sample 8 bits), and STOP (verify stop bit). Includes 2-stage
+//              synchronizer on input for metastability protection and falling-edge
+//              detector for start bit recognition. Samples data at bit midpoint.
+// Dependencies: synchronizer, edge_detector
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Configurable DATA_WIDTH, BAUD_RATE, CLOCK_FREQ_HZ for flexibility
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module uart_rx #(

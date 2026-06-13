@@ -4,7 +4,7 @@
     "xci_name": "fifo_memory_bram",
     "component_reference": "xilinx.com:ip:blk_mem_gen:8.4",
     "ip_revision": "9",
-    "gen_directory": "../../../../hdmi_controller.gen/sources_1/ip/fifo_memory_bram",
+    "gen_directory": "../../vivado/hdmi_controller/hdmi_controller.gen/sources_1/ip/fifo_memory_bram",
     "parameters": {
       "component_parameters": {
         "Component_Name": [ { "value": "fifo_memory_bram", "resolve_type": "user", "usage": "all" } ],
@@ -174,7 +174,7 @@
         "IPCONTEXT": [ { "value": "IP_Flow" } ],
         "IPREVISION": [ { "value": "9" } ],
         "MANAGED": [ { "value": "TRUE" } ],
-        "OUTPUTDIR": [ { "value": "../../../../hdmi_controller.gen/sources_1/ip/fifo_memory_bram" } ],
+        "OUTPUTDIR": [ { "value": "../../vivado/hdmi_controller/hdmi_controller.gen/sources_1/ip/fifo_memory_bram" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "." } ],
         "SWVERSION": [ { "value": "2024.2" } ],

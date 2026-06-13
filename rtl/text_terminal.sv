@@ -5,18 +5,21 @@
 // Engineer: 
 // 
 // Create Date: 09.06.2026 00:03:18
-// Design Name: 
-// Module Name: cursor_manager
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Design Name: Text Buffer Manager with Cursor Control
+// Module Name: text_terminal
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Manages text buffer (80×30 characters) with automatic cursor control
+//              and scrolling. Receives ASCII characters via i_cursor_din with valid
+//              strobe. Processes control characters (CR: 0x0D, LF: 0x0A, BS: 0x08)
+//              for cursor movement and line scrolling. Maintains cursor position
+//              (column 0-79, row 0-29) and generates dual-port RAM write addresses
+//              and data for text storage. Supports wraparound scrolling when cursor
+//              reaches bottom of display.
+// Dependencies: None (memory control only)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Character RAM must be instantiated externally as blk_mem_gen
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module text_terminal #(

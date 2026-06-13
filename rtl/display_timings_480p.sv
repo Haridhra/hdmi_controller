@@ -5,18 +5,20 @@
 // Engineer: 
 // 
 // Create Date: 22.04.2026 11:34:45
-// Design Name: 
+// Design Name: 480p@60Hz Display Timing Generator
 // Module Name: display_timings_480p
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Generates horizontal and vertical synchronization signals for 640×480@60Hz
+//              (DVI/HDMI standard 480p). Maintains independent X and Y pixel counters:
+//              - Horizontal: 0-799 pixels (640 active + timing blanking)
+//              - Vertical: 0-524 lines (480 active + timing blanking)
+//              Outputs hsync/vsync pulses, data enable flag, and current pixel
+//              coordinates (x, y) for video rendering pipeline.
+// Dependencies: None (combinational + sequential logic)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Timing parameters coded for 25MHz pixel clock. Sync polarity:negative
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module display_timings_480p #(

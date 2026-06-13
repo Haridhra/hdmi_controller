@@ -1,13 +1,13 @@
 {
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
-    "xci_name": "blk_mem_gen_1",
+    "xci_name": "text_buf_bram",
     "component_reference": "xilinx.com:ip:blk_mem_gen:8.4",
     "ip_revision": "9",
-    "gen_directory": "../../../../hdmi_reference_vivado.gen/sources_1/ip/blk_mem_gen_1",
+    "gen_directory": "../../vivado/hdmi_controller/hdmi_controller.gen/sources_1/ip/text_buf_bram",
     "parameters": {
       "component_parameters": {
-        "Component_Name": [ { "value": "blk_mem_gen_1", "resolve_type": "user", "usage": "all" } ],
+        "Component_Name": [ { "value": "text_buf_bram", "resolve_type": "user", "usage": "all" } ],
         "Interface_Type": [ { "value": "Native", "resolve_type": "user", "usage": "all" } ],
         "AXI_Type": [ { "value": "AXI4_Full", "resolve_type": "user", "usage": "all" } ],
         "AXI_Slave_Type": [ { "value": "Memory_Slave", "resolve_type": "user", "usage": "all" } ],
@@ -97,8 +97,8 @@
         "C_ALGORITHM": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_PRIM_TYPE": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_LOAD_INIT_FILE": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "C_INIT_FILE_NAME": [ { "value": "blk_mem_gen_1.mif", "resolve_type": "generated", "usage": "all" } ],
-        "C_INIT_FILE": [ { "value": "blk_mem_gen_1.mem", "resolve_type": "generated", "usage": "all" } ],
+        "C_INIT_FILE_NAME": [ { "value": "text_buf_bram.mif", "resolve_type": "generated", "usage": "all" } ],
+        "C_INIT_FILE": [ { "value": "text_buf_bram.mem", "resolve_type": "generated", "usage": "all" } ],
         "C_USE_DEFAULT_DATA": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_DEFAULT_DATA": [ { "value": "20", "resolve_type": "generated", "usage": "all" } ],
         "C_HAS_RSTA": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
@@ -174,7 +174,7 @@
         "IPCONTEXT": [ { "value": "IP_Flow" } ],
         "IPREVISION": [ { "value": "9" } ],
         "MANAGED": [ { "value": "TRUE" } ],
-        "OUTPUTDIR": [ { "value": "../../../../hdmi_reference_vivado.gen/sources_1/ip/blk_mem_gen_1" } ],
+        "OUTPUTDIR": [ { "value": "../../vivado/hdmi_controller/hdmi_controller.gen/sources_1/ip/text_buf_bram" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
         "SHAREDDIR": [ { "value": "." } ],
         "SWVERSION": [ { "value": "2024.2" } ],

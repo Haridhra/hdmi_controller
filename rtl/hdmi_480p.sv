@@ -5,18 +5,23 @@
 // Engineer: 
 // 
 // Create Date: 22.04.2026 23:19:27
-// Design Name: 
+// Design Name: HDMI 480p Text Terminal Controller
 // Module Name: hdmi_480p
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Arty A7-35T (xc7a35ticsg324-1L)
+// Tool Versions: Vivado 2022.x or later
+// Description: Top-level module integrating the complete HDMI terminal design.
+//              Generates three clock domains (logic: 100MHz, pixel: 25MHz, parallel: 250MHz,
+//              serial: 1.25GHz) using a PLL. Manages reset synchronization across domains,
+//              instantiates UART interface for text input, coordinates display timing with
+//              text rendering pipeline, and produces DVI-compliant 480p60 TMDS outputs.
+//              Includes LED indicators for clock domain health monitoring and UART loopback
+//              capability for testing.
+// Dependencies: uart, display_timings_480p, text_terminal, tmds_encoder_dvi, serializer,
+//              synchronizer, debouncer, edge_detector, reset_synchronizer, clk_wiz_0 (PLL IP),
+//              font ROM, text buffer RAM
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Complete documentation in README.md
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module hdmi_480p #(
@@ -314,7 +319,7 @@ module hdmi_480p #(
         .o_text_valid(text_buf_we)
     );
 
-    blk_mem_gen_1 text_buf_bram (
+    text_buf_bram text_buf (
         .clka(clk_parallel),    // input wire clka
         .ena(text_buf_we),      // input wire ena
         .wea(text_buf_we),      // input wire [0 : 0] wea
@@ -339,7 +344,7 @@ module hdmi_480p #(
 
     logic [7:0] glyph_bits;
 
-    blk_mem_gen_0 font_rom (
+    font_glyph_rom font_rom (
         .clka(clk_parallel),    // input wire clka
         .ena(~reset_parallel_domain),      // input wire ena
         .addra({r_ascii_code, r_y_coordinate_d2r[3:0]}),  // input wire [11 : 0] addra

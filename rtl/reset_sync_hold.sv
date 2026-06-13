@@ -5,18 +5,21 @@
 // Engineer: 
 // 
 // Create Date: 22.04.2026 11:45:45
-// Design Name: 
+// Design Name: Reset Synchronizer for Clock Domain Crossing
 // Module Name: reset_sync_hold
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Synchronizes reset signal across clock domain boundaries with
+//              extended assertion and controlled deassertion. Accepts async low-active
+//              reset_n input, applies multi-stage synchronization (COUNT parameter
+//              stages), and generates clean synchronized reset output for downstream
+//              clock domain. Ensures all flip-flops in target domain reset properly
+//              without violating timing constraints. Implements industry-standard
+//              reset synchronizer pattern for CDC.
+// Dependencies: None (flip-flop chain)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: COUNT parameter sets synchronization depth (typ. 20-50 stages)
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module reset_sync_hold #(

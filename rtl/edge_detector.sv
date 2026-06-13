@@ -5,18 +5,20 @@
 // Engineer: 
 // 
 // Create Date: 03.06.2026 18:10:38
-// Design Name: 
+// Design Name: Rising/Falling/Both Edge Detector
 // Module Name: edge_detector
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Detects rising, falling, or both types of transitions on input signal.
+//              Uses one-cycle delay to detect change: strobes output for exactly
+//              one clock cycle when transition detected. Three modes selectable via
+//              EDGE_TYPE parameter: "RISING" (low→high), "FALLING" (high→low),
+//              "BOTH" (either direction). Output is asserted only for single cycle
+//              on detected edge, useful for triggering state machines.
+// Dependencies: None (flip-flop + XOR logic)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Essential for synchronous edge-triggered logic in FPGAs
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module edge_detector #(

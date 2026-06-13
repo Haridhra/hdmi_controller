@@ -5,18 +5,20 @@
 // Engineer: 
 // 
 // Create Date: 23.04.2026 11:30:45
-// Design Name: 
+// Design Name: 10:1 Serializer with Differential HDMI Output
 // Module Name: serializer
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7 (requires OSERDESE2 primitive)
+// Tool Versions: Vivado 2022.x or later
+// Description: Converts 10-bit parallel TMDS symbols into serial bit streams
+//              for HDMI transmission. Uses Xilinx OSERDESE2 primitives for
+//              10:1 parallel-to-serial conversion at 1.25GHz clock rate.
+//              Includes differential output buffers (OBUFDS) for impedance-matched
+//              TMDS_33 signaling on all four differential pairs (R/G/B + clock).
+//              Generates clock signal for receiver synchronization.
+// Dependencies: Xilinx OSERDESE2, OBUFDS (primitives)
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Requires proper timing constraints and differential routing
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module serializer #(

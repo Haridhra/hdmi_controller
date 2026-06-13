@@ -40,8 +40,8 @@ add_files -fileset constrs_1 \
 # IP
 #
 read_ip [file join $repo_dir ip clk_wiz_0 clk_wiz_0.xci]
-read_ip [file join $repo_dir ip blk_mem_gen_0 blk_mem_gen_0.xci]
-read_ip [file join $repo_dir ip blk_mem_gen_1 blk_mem_gen_1.xci]
+read_ip [file join $repo_dir ip text_buf_bram text_buf_bram.xci]
+read_ip [file join $repo_dir ip font_glyph_rom font_glyph_rom.xci]
 read_ip [file join $repo_dir ip fifo_memory_bram fifo_memory_bram.xci]
 
 upgrade_ip [get_ips]

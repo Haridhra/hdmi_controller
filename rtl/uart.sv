@@ -5,18 +5,19 @@
 // Engineer: 
 // 
 // Create Date: 03.06.2026 12:48:01
-// Design Name: 
+// Design Name: UART Receiver/Transmitter Interface
 // Module Name: uart
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
+// Project Name: HDMI Text Terminal
+// Target Devices: Xilinx Artix-7
+// Tool Versions: Vivado 2022.x or later
+// Description: Wrapper module combining UART receiver and transmitter with integrated
+//              loopback mode for testing. Receives serial ASCII data at 115,200 baud
+//              and outputs received characters to downstream text processing. Supports
+//              full-duplex operation with configurable baud rate and clock frequency.
+//              Loopback mode routes RX output directly to TX input for self-test.
+// Dependencies: uart_rx, uart_tx
+// Revision: 0.02 - Cleaned to SystemVerilog best practices
+// Additional Comments: Configurable parameters for DATA_WIDTH, BAUD_RATE, CLOCK_FREQ_HZ
 // 
 /////////////////////////////////////////////////////////////////////////////////
 module uart #(
