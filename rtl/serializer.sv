@@ -1,15 +1,34 @@
+`timescale 1ns / 1ps
 `default_nettype none
-
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 23.04.2026 11:30:45
+// Design Name: 
+// Module Name: serializer
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+/////////////////////////////////////////////////////////////////////////////////
 module serializer #(
     parameter OBUFDS_IOSTANDARD = "TMDS_33"
 ) (
-    input wire i_parallel_clk,
-    input wire i_serial_clk,
-    input wire i_clocks_stable,
-
-    input  wire [9:0] i_symbol_red,
-    input  wire [9:0] i_symbol_green,
-    input  wire [9:0] i_symbol_blue,
+    input wire logic i_parallel_clk,
+    input wire logic i_serial_clk,
+    input wire logic i_clocks_stable,
+ 
+    input wire logic [9:0] i_symbol_red,
+    input wire logic [9:0] i_symbol_green,
+    input wire logic [9:0] i_symbol_blue,
 
     output wire o_tmds_red_p,
     output wire o_tmds_red_n,
@@ -21,9 +40,9 @@ module serializer #(
     output wire o_tmds_clk_n
 );
 
-wire [3*10-1:0] symbol_in = {i_symbol_red, i_symbol_green, i_symbol_blue};
+logic [3*10-1:0] symbol_in = {i_symbol_red, i_symbol_green, i_symbol_blue};
 
-wire [2:0] tmds_p_o, tmds_n_o;
+logic [2:0] tmds_p_o, tmds_n_o;
 assign {o_tmds_red_p, o_tmds_green_p, o_tmds_blue_p} = tmds_p_o;
 assign {o_tmds_red_n, o_tmds_green_n, o_tmds_blue_n} = tmds_n_o;
 
@@ -33,21 +52,21 @@ assign {o_tmds_red_n, o_tmds_green_n, o_tmds_blue_n} = tmds_n_o;
  *      RESET may be asserted asynchronously, and must be deasserted synchronously with CLKDIV. RESET should only be
  *      deasserted once both clocks are stable.
  */      
-wire clocks_stable_sync;
-reset_synchronizer #(
+logic clocks_stable_sync;
+reset_sync_hold #(
     .COUNT(10)
 ) pll_locked_synchronizer (
     .i_clk(i_parallel_clk),
     .i_reset_n(i_clocks_stable),
     .o_reset_n(clocks_stable_sync)
 );
-wire reset_oserdes = ~clocks_stable_sync;
+logic reset_oserdes = ~clocks_stable_sync;
 
 // Generate an oserdes module for each color channel
 genvar i;
 generate for (i = 0; i < 3; i = i + 1) begin
-    wire serdes_serial_out;
-    wire [1:0] shift;
+    logic serdes_serial_out;
+    logic [1:0] shift;
 
     /*
      * Serialize the 10 bit symbol received from the OUT_FIFO. The serial clock is 5 times faster than the parallel clock,
@@ -188,5 +207,4 @@ OBUFDS #(
     .OB(o_tmds_clk_n)
 );
 endmodule
-
 `default_nettype wire

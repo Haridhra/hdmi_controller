@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`default_nettype none
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -17,48 +18,46 @@
 // Revision 0.01 - File Created
 // Additional Comments:
 // 
-//////////////////////////////////////////////////////////////////////////////////
-
-
+/////////////////////////////////////////////////////////////////////////////////
 module uart_tx #(
     parameter DATA_WIDTH = 8,
     parameter CLOCK_FREQ_HZ = 100000000,
     parameter BAUD_RATE = 115200
 )(
-    input i_clk,
-    input i_reset,
-    input i_tx_data_in_valid,
-    input [DATA_WIDTH - 1 : 0] i_tx_data_in,
-    output o_tx,
-    output o_tx_busy
+    input wire logic i_clk,
+    input wire logic i_reset,
+    input wire logic i_tx_data_in_valid,
+    input wire logic [DATA_WIDTH - 1 : 0] i_tx_data_in,
+    output logic o_tx,
+    output logic o_tx_busy
     );
 
     // Control signals
     logic baud_enable;
 
-    logic baud_tick;
-    logic [DATA_WIDTH - 1 : 0] tx_shift_reg;
-    logic [$clog2(DATA_WIDTH) - 1 : 0] tx_bit_count;
+    logic r_baud_tick;
+    logic [DATA_WIDTH - 1 : 0] r_tx_shift_reg;
+    logic [$clog2(DATA_WIDTH) - 1 : 0] r_tx_bit_count;
 
     /* ----------------- UART Transmitter FSM ----------------- */
     // Define the transmitter FSM states
     typedef enum logic [1:0] {
-        ST_TX_IDLE,
-        ST_TX_START,
-        ST_TX_DATA,
-        ST_TX_STOP
+        TX_IDLE,
+        TX_START,
+        TX_DATA,
+        TX_STOP
     } uart_tx_fsm_st_e;
 
-    uart_tx_fsm_st_e tx_fsm_curr_st; // Sequential state register
+    uart_tx_fsm_st_e r_tx_fsm_curr_st; // Sequential state register
     uart_tx_fsm_st_e tx_fsm_next_st; // Combinational next state logic
     
     // Transmitter FSM State Update
     always_ff @( posedge i_clk ) begin : tx_fsm_state_update
         if (i_reset) begin
             // Reset transmitter state
-            tx_fsm_curr_st <= ST_TX_IDLE;
+            r_tx_fsm_curr_st <= TX_IDLE;
         end else begin
-            tx_fsm_curr_st <= tx_fsm_next_st;
+            r_tx_fsm_curr_st <= tx_fsm_next_st;
         end
     end
 
@@ -70,7 +69,7 @@ module uart_tx #(
     always_comb begin : tx_fsm_next_state_output_logic
 
         // Initalise next state to current state
-        tx_fsm_next_st = tx_fsm_curr_st;
+        tx_fsm_next_st = r_tx_fsm_curr_st;
 
         // Intialise outputs/control signals to default values
         tx_busy = 1'b1; // Assume busy by default, will be deasserted only in idle state
@@ -80,67 +79,67 @@ module uart_tx #(
         tx_out_bit = 1'b1; // Idle state, line is high
 
         // Define next state logic based on current state and inputs
-        case (tx_fsm_curr_st)
+        case (r_tx_fsm_curr_st)
 
-            ST_TX_IDLE: begin
+            TX_IDLE: begin
                 
                 tx_busy = 1'b0; // Not busy in idle state
                 tx_out_bit = 1'b1; // Idle state, line is high
 
                 if (i_tx_data_in_valid) begin
                     load_shift_reg = 1'b1;
-                    tx_fsm_next_st = ST_TX_START;
+                    tx_fsm_next_st = TX_START;
                 end else begin
-                    tx_fsm_next_st = ST_TX_IDLE;
+                    tx_fsm_next_st = TX_IDLE;
                 end
 
             end
 
-            ST_TX_START: begin
+            TX_START: begin
 
                 baud_enable = 1'b1;
                 tx_out_bit = 1'b0; // Start bit
 
-                if (baud_tick) begin
-                    tx_fsm_next_st = ST_TX_DATA;
+                if (r_baud_tick) begin
+                    tx_fsm_next_st = TX_DATA;
                 end else begin
-                    tx_fsm_next_st = ST_TX_START;
+                    tx_fsm_next_st = TX_START;
                 end
 
             end
 
-            ST_TX_DATA: begin
+            TX_DATA: begin
 
-                tx_out_bit = tx_shift_reg[0]; // LSB first
+                tx_out_bit = r_tx_shift_reg[0]; // LSB first
                 baud_enable = 1'b1;
 
-                if (baud_tick) begin
+                if (r_baud_tick) begin
                     shift_data_out = 1'b1;
 
-                    if (tx_bit_count == DATA_WIDTH - 1) begin
-                        tx_fsm_next_st = ST_TX_STOP;
+                    if (r_tx_bit_count == DATA_WIDTH - 1) begin
+                        tx_fsm_next_st = TX_STOP;
                     end else begin
-                        tx_fsm_next_st = ST_TX_DATA;
+                        tx_fsm_next_st = TX_DATA;
                     end
                 end else begin
-                    tx_fsm_next_st = ST_TX_DATA;
+                    tx_fsm_next_st = TX_DATA;
                 end
 
             end
 
-            ST_TX_STOP: begin
+            TX_STOP: begin
 
                 tx_out_bit = 1'b1; // Stop bit
                 baud_enable = 1'b1;
 
-                if (baud_tick) begin
-                    tx_fsm_next_st = ST_TX_IDLE;
+                if (r_baud_tick) begin
+                    tx_fsm_next_st = TX_IDLE;
                 end
 
             end
 
             default: begin
-                tx_fsm_next_st = ST_TX_IDLE;
+                tx_fsm_next_st = TX_IDLE;
             end
         endcase
     end
@@ -156,19 +155,19 @@ module uart_tx #(
     always_ff @(posedge i_clk) begin : baud_rate_generator
         if (i_reset) begin
             baud_counter <= 0;
-            baud_tick <= 0;
+            r_baud_tick <= 0;
         end else begin
             if (baud_enable == 1'b1) begin
                 if (baud_counter == BAUD_DIV - 1) begin
                     baud_counter <= 0;
-                    baud_tick <= 1;
+                    r_baud_tick <= 1;
                 end else begin
                     baud_counter <= baud_counter + 1;
-                    baud_tick <= 0;
+                    r_baud_tick <= 0;
                 end
             end else begin
                 baud_counter <= 0;
-                baud_tick <= 0;
+                r_baud_tick <= 0;
             end
         end
     end
@@ -176,15 +175,16 @@ module uart_tx #(
      /* ----------------- TX Data Shift Register ----------------- */
     always_ff @( posedge i_clk ) begin : tx_shift_register
         if (i_reset) begin
-            tx_shift_reg <= 0;
-            tx_bit_count <= 0;
+            r_tx_shift_reg <= 0;
+            r_tx_bit_count <= 0;
         end else if (load_shift_reg) begin
-            tx_shift_reg <= i_tx_data_in;
-            tx_bit_count <= 0;
-        end else if (shift_data_out && baud_tick) begin
-            tx_shift_reg <= {1'b0, tx_shift_reg[DATA_WIDTH - 1 : 1]};
-            tx_bit_count <= tx_bit_count + 1;
+            r_tx_shift_reg <= i_tx_data_in;
+            r_tx_bit_count <= 0;
+        end else if (shift_data_out && r_baud_tick) begin
+            r_tx_shift_reg <= {1'b0, r_tx_shift_reg[DATA_WIDTH - 1 : 1]};
+            r_tx_bit_count <= r_tx_bit_count + 1;
         end
     end
 
 endmodule
+`default_nettype wire

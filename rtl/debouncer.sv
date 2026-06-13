@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`default_nettype none
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -18,15 +19,13 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
-
-
 module debouncer #(
     parameter DEBOUNCE_TIME_MS = 20,
     parameter CLOCK_FREQ_HZ = 100000000
 ) (
-    input logic i_clk,
-    input logic i_rst,
-    input logic i_signal_in,
+    input wire logic i_clk,
+    input wire logic i_reset,
+    input wire logic i_signal_in,
     output logic o_signal_out
     );
 
@@ -34,7 +33,7 @@ module debouncer #(
 
     synchronizer button_sync (
         .i_clk(i_clk),
-        .i_rst(i_rst),
+        .i_reset(i_reset),
         .i_async_signal(i_signal_in),
         .o_sync_signal(button_sync_signal)
     );
@@ -44,7 +43,7 @@ module debouncer #(
     logic signal_stable;
 
     always_ff @(posedge i_clk) begin : debounce_logic
-        if (i_rst) begin
+        if (i_reset) begin
             signal_stable <= 0;
             debounce_counter <= 0;
         end else begin
@@ -63,3 +62,4 @@ module debouncer #(
     assign o_signal_out = signal_stable;
 
 endmodule
+`default_nettype wire

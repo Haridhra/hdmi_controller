@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`default_nettype none
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -18,28 +19,27 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
-
-
-module synchronizer(
-    input logic i_clk,
-    input logic i_rst,
-    input logic i_async_signal,
+module synchronizer #(
+    parameter SYNC_STAGES = 2
+) (
+    input wire logic i_clk,
+    input wire logic i_reset,
+    input wire logic i_async_signal,
     output logic o_sync_signal
     );
 
-    // Two-stage synchronizer
-    logic r_sync_stage1, r_sync_stage2;
+    // Parameterizable synchronizer stages (2-stage or 3-stage)
+    logic [SYNC_STAGES-1:0] r_sync_stages;
 
     always_ff @(posedge i_clk) begin : synchronizer_logic
-        if (i_rst) begin
-            r_sync_stage1 <= 0;
-            r_sync_stage2 <= 0;
+        if (i_reset) begin
+            r_sync_stages <= 0;
         end else begin
-            r_sync_stage1 <= i_async_signal;
-            r_sync_stage2 <= r_sync_stage1;
+            r_sync_stages <= {r_sync_stages[SYNC_STAGES-2:0], i_async_signal};
         end
     end
 
-    assign o_sync_signal = r_sync_stage2;
+    assign o_sync_signal = r_sync_stages[SYNC_STAGES-1];
 
 endmodule
+`default_nettype wire

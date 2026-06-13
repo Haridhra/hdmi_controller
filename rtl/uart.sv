@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`default_nettype none
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -17,24 +18,22 @@
 // Revision 0.01 - File Created
 // Additional Comments:
 // 
-//////////////////////////////////////////////////////////////////////////////////
-
-
+/////////////////////////////////////////////////////////////////////////////////
 module uart #(
     parameter DATA_WIDTH = 8,
     parameter BAUD_RATE = 115200,
     parameter CLOCK_FREQ_HZ = 100000000
 ) (
-    input i_clk,
-    input i_reset,
-    input i_lpbk_en,
-    input [DATA_WIDTH - 1 : 0] i_tx_data_in,
-    input i_tx_data_valid,
-    input i_rx,
-    output o_tx,
-    output [DATA_WIDTH - 1 : 0] o_rx_data_out,
-    output o_rx_data_valid,
-    output o_rx_frame_error
+    input wire logic i_clk,
+    input wire logic i_reset,
+    input wire logic i_lpbk_en,
+    input wire logic [DATA_WIDTH - 1 : 0] i_tx_data_in,
+    input wire logic i_tx_data_valid,
+    input wire logic i_rx,
+    output logic o_tx,
+    output logic [DATA_WIDTH - 1 : 0] o_rx_data_out,
+    output logic o_rx_data_valid,
+    output logic o_rx_frame_error
     );
 
     logic [DATA_WIDTH - 1 : 0] rx_data_out;
@@ -75,3 +74,4 @@ module uart #(
     );
 
 endmodule
+`default_nettype wire

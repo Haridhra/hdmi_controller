@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`default_nettype none
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -17,16 +18,14 @@
 // Revision 0.01 - File Created
 // Additional Comments:
 // 
-//////////////////////////////////////////////////////////////////////////////////
-
-
+/////////////////////////////////////////////////////////////////////////////////
 module text_terminal #(
     parameter DATA_WIDTH = 8
 ) (
-    input logic i_clk,
-    input logic i_reset,
-    input logic [DATA_WIDTH - 1 : 0] i_cursor_din,
-    input logic i_cursor_din_valid,
+    input wire logic i_clk,
+    input wire logic i_reset,
+    input wire logic [DATA_WIDTH - 1 : 0] i_cursor_din,
+    input wire logic i_cursor_din_valid,
     output logic [6:0] o_cursor_col,
     output logic [4:0] o_cursor_row,
     output logic [11:0] o_cursor_addr,
@@ -52,7 +51,7 @@ module text_terminal #(
         o_text_valid <= 1'b0; // default every cycle unless assigned otherwise
 
         if (i_reset) begin
-            o_cursor_row <= 4;
+            o_cursor_row <= 0;
             o_cursor_col <= 0;
             o_text_wr_addr <= 0;
             o_text_out <= 0;
@@ -132,3 +131,4 @@ module text_terminal #(
     end
 
 endmodule
+`default_nettype wire
