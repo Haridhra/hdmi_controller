@@ -5,6 +5,10 @@ set repo_dir   [file normalize [file join $script_dir ..]]
 
 set proj_dir [file join $repo_dir vivado $proj_name]
 
+set fpga_part xc7a35ticsg324-1L
+
+puts "FPGA_PART = $fpga_part"
+
 if {[file exists $proj_dir]} {
     close_project -quiet
     file delete -force $proj_dir
@@ -15,7 +19,7 @@ puts "REPO_DIR   = $repo_dir"
 puts "PROJ_DIR   = $proj_dir"
 
 create_project $proj_name $proj_dir \
-    -part xc7a35ticsg324-1L
+    -part $fpga_part
 
 # set_property board_part \
 #     digilentinc.com:arty-a7-35:part0:1.1 \
