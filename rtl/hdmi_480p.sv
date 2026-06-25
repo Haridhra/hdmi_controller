@@ -166,7 +166,7 @@ module hdmi_480p #(
         .DATA_WIDTH(DATA_WIDTH),
         .BAUD_RATE(BAUD_RATE),
         .CLOCK_FREQ_HZ(CLOCK_FREQ_HZ)
-    ) (
+    ) uart_inst (
         .i_clk(clk_logic),
         .i_reset(reset_logic_domain),
         .i_lpbk_en(lpbk_en_stable),

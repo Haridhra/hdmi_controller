@@ -5,3 +5,6 @@
 
 # Generated project
 vivado/
+
+# Vscode settings
+.vscode/
