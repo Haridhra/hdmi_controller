@@ -230,13 +230,13 @@ Converts 10-bit parallel TMDS symbols into serial bit streams and outputs differ
 
 ```
 Input: i_pixel_clk (25 MHz - parallel load clock)
-       i_serial_clk (125 MHz - DDR mode for 1.25 Gbps effective)
+       i_serial_clk (125 MHz - DDR mode, 250 Mbps per lane)
        i_symbol_red, _green, _blue (10-bit each)
 
 Process:
   1. 10:1 Serializer (Xilinx OSERDESE2 primitive)
      - Parallel load (10 bits) at 25 MHz
-     - Serial shift-out at 125 MHz (DDR mode → 1.25 Gbps)
+     - Serial shift-out at 125 MHz (DDR mode → 250 Mbps per lane; 750 Mbps aggregate across R/G/B)
 
   2. Differential Output Buffer (OBUFDS)
      - Convert single-ended to differential pair
@@ -587,7 +587,7 @@ vivado -mode batch -source run_implementation.tcl
 
 - **Logic clock**: 100Mhz (10ns period) — Clock to UART
 - **Pixel/Parallel clock**: 25 MHz (40 ns period) — 480p@60Hz pixel rate
-- **Serial clock**: 125 MHz (8 ns period) — DDR mode for 1.25 Gbps effective TMDS rate
+- **Serial clock**: 125 MHz (8 ns period) — DDR mode for 250 Mbps per TMDS lane (750 Mbps aggregate across R/G/B)
 
 ### Frame Timing (480p@60Hz)
 

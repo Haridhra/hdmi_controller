@@ -11,10 +11,11 @@
 // Target Devices: Xilinx Arty A7-35T (xc7a35ticsg324-1L)
 // Tool Versions: Vivado 2022.x or later
 // Description: Top-level module integrating the complete HDMI terminal design.
-//              Generates three clock domains (logic: 100MHz, pixel: 25MHz, parallel: 250MHz,
-//              serial: 1.25GHz) using a PLL. Manages reset synchronization across domains,
-//              instantiates UART interface for text input, coordinates display timing with
-//              text rendering pipeline, and produces DVI-compliant 480p60 TMDS outputs.
+//              Generates three clock domains (logic: 100MHz, pixel/parallel: 25MHz,
+//              serial: 125MHz DDR for 250 Mbps per TMDS lane) using a PLL. Manages
+//              reset synchronization across domains, instantiates UART interface for
+//              text input, coordinates display timing with text rendering pipeline, and
+//              produces DVI-compliant 480p60 TMDS outputs.
 //              Includes LED indicators for clock domain health monitoring and UART loopback
 //              capability for testing.
 // Dependencies: uart, display_timings_480p, text_terminal, tmds_encoder_dvi, serializer,

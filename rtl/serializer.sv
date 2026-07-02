@@ -12,7 +12,8 @@
 // Tool Versions: Vivado 2022.x or later
 // Description: Converts 10-bit parallel TMDS symbols into serial bit streams
 //              for HDMI transmission. Uses Xilinx OSERDESE2 primitives for
-//              10:1 parallel-to-serial conversion at 1.25GHz clock rate.
+//              10:1 parallel-to-serial conversion at 250 Mbps (125 MHz DDR serial clock,
+//              25 MHz parallel load).
 //              Includes differential output buffers (OBUFDS) for impedance-matched
 //              TMDS_33 signaling on all four differential pairs (R/G/B + clock).
 //              Generates clock signal for receiver synchronization.
